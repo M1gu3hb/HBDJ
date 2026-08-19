@@ -1,0 +1,71 @@
+/* ── Design tokens ──────────────────────────────────────────────────────────
+   Blue as identity, not as saturation. The palette is deliberately narrow:
+   four blues, one glow, one ice, one silver. Everything else is opacity.
+   ------------------------------------------------------------------------ */
+
+:root {
+  /* Core palette */
+  --night: #01030a;
+  --abyss: #020617;
+  --deep-blue: #061a40;
+  --royal-blue: #0b3d91;
+  --electric-blue: #2563eb;
+  --sky-glow: #38bdf8;
+  --ice: #e0f2fe;
+  --silver: #c7d2e4;
+  --white: #ffffff;
+
+  /* RGB channels, for alpha composition without extra hex juggling */
+  --rgb-electric: 37 99 235;
+  --rgb-glow: 56 189 248;
+  --rgb-ice: 224 242 254;
+  --rgb-royal: 11 61 145;
+
+  /* Type scale — fluid, mobile first */
+  --text-xs: clamp(0.7rem, 0.66rem + 0.2vw, 0.8rem);
+  --text-sm: clamp(0.82rem, 0.78rem + 0.22vw, 0.95rem);
+  --text-base: clamp(0.98rem, 0.92rem + 0.32vw, 1.12rem);
+  --text-lg: clamp(1.15rem, 1.02rem + 0.6vw, 1.5rem);
+  --text-xl: clamp(1.45rem, 1.2rem + 1.1vw, 2.1rem);
+  --text-signature: clamp(4.2rem, 2.2rem + 16vw, 13rem);
+  --text-signature-sm: clamp(3rem, 1.8rem + 10vw, 8rem);
+
+  /* Rhythm */
+  --gutter: clamp(1.25rem, 5vw, 3.5rem);
+  --stack-sm: clamp(0.5rem, 1.5vw, 0.9rem);
+  --stack-md: clamp(1rem, 3vw, 1.9rem);
+  --stack-lg: clamp(1.9rem, 6vw, 3.6rem);
+
+  /* Motion */
+  --dur-fast: 220ms;
+  --dur-normal: 480ms;
+  --dur-slow: 1100ms;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Safe areas (0 on browsers without notches) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+/* ── Short viewports ────────────────────────────────────────────────────────
+   A phone held sideways is ~390 px tall. The rhythm that gives a portrait
+   screen room to breathe is exactly what pushes content off a landscape one,
+   so the whole spacing scale tightens rather than any single scene patching
+   around it.
+   ------------------------------------------------------------------------ */
+@media (max-height: 540px) {
+  :root {
+    --gutter: clamp(0.7rem, 2.4vw, 1.35rem);
+    --stack-sm: 0.35rem;
+    --stack-md: 0.6rem;
+    --stack-lg: 1.1rem;
+    --text-signature: clamp(2.6rem, 1.2rem + 9vw, 6rem);
+    --text-signature-sm: clamp(2.2rem, 1rem + 7vw, 4.5rem);
+    --text-xl: clamp(1.2rem, 1rem + 1vw, 1.7rem);
+    --text-lg: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+  }
+}

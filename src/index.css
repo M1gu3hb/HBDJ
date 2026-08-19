@@ -1,0 +1,140 @@
+@import "./styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  html {
+    /* The experience is a fixed stage: never let the document itself scroll. */
+    overflow: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: var(--night);
+    color: var(--ice);
+    font-family: theme("fontFamily.sans");
+    font-size: var(--text-base);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    touch-action: manipulation;
+  }
+
+  /* Focus is part of the design language, not a browser default. */
+  :focus-visible {
+    outline: 2px solid rgb(var(--rgb-glow) / 0.9);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  canvas {
+    display: block;
+    touch-action: none;
+  }
+}
+
+@layer components {
+  /* The fixed full-viewport stage every scene is mounted into. */
+  .stage {
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+    width: 100vw;
+    overflow: hidden;
+  }
+
+  .scene-layer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--safe-top) + var(--gutter)) calc(var(--safe-right) + var(--gutter))
+      calc(var(--safe-bottom) + var(--gutter)) calc(var(--safe-left) + var(--gutter));
+    text-align: center;
+  }
+
+  /* Scenes that fill the frame themselves. */
+  .scene-layer--bare {
+    padding: 0;
+  }
+
+  /* Editorial script lockup used for the name. */
+  .signature-type {
+    font-family: theme("fontFamily.script");
+    font-weight: 400;
+    line-height: 0.82;
+    letter-spacing: 0.01em;
+    /* Allura's descenders sit low; a touch of padding keeps them uncropped. */
+    padding: 0.18em 0.12em 0.3em;
+  }
+
+  .eyebrow {
+    font-size: var(--text-xs);
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: rgb(var(--rgb-ice) / 0.42);
+    font-weight: 500;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Contain scrolling to a single element (used inside the letter only). */
+  .scroll-y {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--rgb-glow) / 0.35) transparent;
+  }
+
+  .scroll-y::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .scroll-y::-webkit-scrollbar-thumb {
+    background: rgb(var(--rgb-glow) / 0.35);
+    border-radius: 999px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

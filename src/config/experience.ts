@@ -12,9 +12,9 @@ export const experienceConfig = {
 
   /** Short copy shown across the story. Keep every line under ~40 characters. */
   copy: {
-    gateTitle: "Tengo algo para tus 17, Julia.",
+    gateTitle: "Hice esto para ti, Julia.",
     gateAction: "Abrir",
-    introSubtitle: "Otro año. La misma mejor amiga. 💙",
+    introSubtitle: "",
     memoriesHint: "Toca cada luz",
     giftLead: "Pero todavía falta algo…",
     giftHint: "Tócalo",
@@ -37,8 +37,8 @@ export const experienceConfig = {
 
   /**
    * Gentle Theme — PeriTune, CC BY 3.0, served from Wikimedia Commons.
-   * Playback still begins only after the opening gesture and gracefully falls
-   * back to the procedural sound design if the remote audio cannot load.
+   * Playback begins with the first opening gesture and gracefully falls back
+   * to the procedural sound design if the remote audio cannot load.
    */
   music: {
     enabled: true,
@@ -53,12 +53,13 @@ export const experienceConfig = {
   },
 
   memories: [
-    "Desde secundaria, aquí seguimos.",
-    "Por las risas que nadie más entiende.",
-    "Por las pláticas que se alargan de más.",
-    "Por aguantar mi caos.",
-    "Por dejarme estar en el tuyo.",
-    "Y por todo lo que todavía nos falta.",
+    "Gracias por las risas.",
+    "Gracias por ser tú.",
+    "Gracias por todo lo compartido.",
+    "Gracias por cada plática.",
+    "Gracias por todos estos años.",
+    "Eres una persona increíble.",
+    "Y gracias por todo, Julia. 💙",
   ],
 
   cake: {
@@ -70,9 +71,11 @@ export const experienceConfig = {
     heading: "Para Julia",
     body: [
       "Ya son 17. Y obviamente no podía dejar esto en un simple “feliz cumpleaños” por mensaje. Desde secundaria has estado en una parte enorme de mi vida y, entre todo lo que ha cambiado desde entonces, me gusta mucho que haya algo que siga siendo verdad: sigues siendo mi mejor amiga.",
-      "Gracias por todas las risas, por las conversaciones que empiezan con cualquier tontería y terminan quién sabe dónde, por aguantar mi caos y por dejarme estar en el tuyo. Hay gente que uno conoce y ya; y hay personas que, sin darse cuenta, terminan formando parte de tu historia. Tú eres de esas.",
-      "Espero que tus 17 estén llenos de cosas que de verdad te hagan feliz: momentos que valgan la pena, gente que te quiera bien, metas que te emocionen y muchísimas razones para reírte. Y cuando no todo salga perfecto —porque nunca pasa— quiero que recuerdes algo muy simple: no tienes que cargar todo sola.",
-      "Eres mi mejor amiga. Nunca lo olvides. Nadie te va a reemplazar y siempre vas a contar conmigo. Gracias por seguir aquí, Julia. Feliz cumpleaños. 💙",
+      "Gracias por todas las risas, por las conversaciones que empiezan con cualquier tontería y terminan quién sabe dónde, por todo lo que hemos compartido y, sobre todo, gracias por ser tú. Hay gente que uno conoce y ya; y hay personas que, sin darse cuenta, terminan formando parte de tu historia. Tú eres de esas.",
+      "Espero que tus 17 estén llenos de cosas que de verdad te hagan feliz: momentos que valgan la pena, gente que te quiera bien, metas que te emocionen y muchísimas razones para reírte. Y cuando no todo salga perfecto —porque nunca pasa— quiero que recuerdes algo muy simple: siempre cuentas conmigo.",
+      "Y aunque últimamente no siempre hablemos tanto, quiero que tengas claro que eso no cambia nada. Tú sabes que a veces ando ocupado y se me va el tiempo, pero eso no significa que me olvide de ti. Sigues estando presente y sigues teniendo el mismo lugar en mi vida.",
+      "De hecho, aunque un día dejáramos de hablar diez años, seguirías siendo mi mejor amiga. Hay amistades que no se miden por cuántos mensajes se mandan al día, sino por el lugar que una persona ya tiene en tu vida. Tú tienes el tuyo, y no tienes que preocuparte por perderlo.",
+      "Eres una persona increíble, Julia. Nunca lo olvides. Gracias por seguir aquí, por todos estos años y por todo lo que todavía nos falta compartir. Feliz cumpleaños. 💙",
     ],
     signature: "MH97",
   },

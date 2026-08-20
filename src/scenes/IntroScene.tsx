@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { motion } from "framer-motion";
 import { SceneShell } from "@/components/SceneShell";
 import { JuliaSignature } from "@/components/JuliaSignature";
@@ -8,24 +8,21 @@ import { useExperienceAudio } from "@/hooks/useExperienceAudio";
 import { useTimers } from "@/hooks/useTimers";
 import { useQuality } from "@/hooks/useQuality";
 
-const { recipient, copy } = experienceConfig;
+const { recipient } = experienceConfig;
 
 /**
- * The age lands first as a quiet editorial marker, then Julia's name is written
- * over it. Keeping the long birthday phrase out of the script lockup protects
- * the composition on narrow phones while still making "17" unmistakable.
+ * A deliberately minimal lockup: age, Julia's name being written into the air,
+ * and the oversized 17 behind it. No extra sentence competes with the moment.
  */
 export function IntroScene() {
   const nextScene = useExperience((s) => s.nextScene);
   const { play } = useExperienceAudio();
   const { reducedMotion } = useQuality();
   const { after } = useTimers();
-  const [signed, setSigned] = useState(false);
 
   const handleSigned = useCallback(() => {
-    setSigned(true);
     play("chime");
-    after(reducedMotion ? 1600 : 4200, nextScene);
+    after(reducedMotion ? 1100 : 2200, nextScene);
   }, [after, nextScene, play, reducedMotion]);
 
   return (
@@ -53,27 +50,6 @@ export function IntroScene() {
       <div className="relative z-10 max-w-[92vw]">
         <JuliaSignature text={recipient.name} delay={520} duration={2600} onComplete={handleSigned} />
       </div>
-
-      <motion.p
-        className="relative z-10 max-w-[min(34rem,88vw)] text-balance text-[length:var(--text-lg)] font-light tracking-[-0.01em] text-[rgb(var(--rgb-ice)/0.82)]"
-        initial={{ opacity: 0, y: reducedMotion ? 0 : 16, filter: "blur(8px)" }}
-        animate={signed ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
-        transition={{ duration: 1.4, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
-      >
-        {copy.introSubtitle}
-      </motion.p>
-
-      <motion.span
-        aria-hidden="true"
-        className="relative z-10 block h-px w-32"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent, rgb(var(--rgb-glow) / 0.55), transparent)",
-        }}
-        initial={{ scaleX: 0, opacity: 0 }}
-        animate={signed ? { scaleX: 1, opacity: 1 } : {}}
-        transition={{ duration: 1.6, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
-      />
     </SceneShell>
   );
 }

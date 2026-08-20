@@ -21,11 +21,8 @@ const SPARK_COUNT = 12;
  *
  * A left-to-right `clip-path` wipe uncovers the script glyphs while a soft
  * light travels along the leading edge — the effect of a pen laying down ink.
- * A wipe (not per-character animation) because Allura is a connected script:
- * animating letters individually visibly breaks the joins between them.
- *
- * Only `clip-path`, `transform` and `opacity` animate, so the whole thing
- * stays on the compositor.
+ * The layout spacer is fully invisible, so there is no ghost/preview layer:
+ * the visible name only exists where the animated stroke has reached.
  */
 export function JuliaSignature({
   text,
@@ -48,7 +45,6 @@ export function JuliaSignature({
     const controls = animate(progress, 1, {
       duration: effectiveDuration,
       delay: (reduced ? Math.min(delay, 200) : delay) / 1000,
-      // Slight ease-in, long ease-out: a pen starts deliberately and glides.
       ease: reduced ? "easeOut" : [0.62, 0.02, 0.24, 1],
       onComplete: () => {
         setLanded(true);
@@ -62,12 +58,10 @@ export function JuliaSignature({
     };
   }, [progress, delay, duration, reduced]);
 
-  // The wipe: inset from the right, retreating to zero.
   const revealRight = useTransform(progress, [0, 1], [100, 0]);
   const clip = useMotionTemplate`inset(-25% ${revealRight}% -35% -6%)`;
   const penLeft = useTransform(progress, [0, 1], ["0%", "100%"]);
   const penOpacity = useTransform(progress, [0, 0.06, 0.9, 1], [0, 1, 1, 0]);
-  // A whisper of settle: the name arrives, then relaxes into place.
   const settle = useTransform(progress, [0, 0.75, 1], [1.5, 0.35, 0]);
   const skew = useTransform(settle, (v) => `${v * 1.6}deg`);
 
@@ -90,10 +84,10 @@ export function JuliaSignature({
 
   return (
     <div className={`relative inline-block select-none ${className}`}>
-      {/* Faint under-layer: the ink the pen is about to lay down. */}
+      {/* Invisible spacer: preserves the exact script dimensions without showing a ghost layer. */}
       <span
         aria-hidden="true"
-        className="signature-type block text-[var(--ice)] opacity-[0.06]"
+        className="signature-type invisible block"
         style={{ fontSize }}
       >
         {text}
@@ -153,7 +147,6 @@ export function JuliaSignature({
         </div>
       )}
 
-      {/* Screen readers get the name once, as text. */}
       <span className="sr-only">{text}</span>
     </div>
   );

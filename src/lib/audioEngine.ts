@@ -6,14 +6,9 @@ export type SoundEffect = "tap" | "chime" | "whoosh" | "swell" | "puff" | "boom"
  * Audio for the experience.
  *
  * Two independent sources:
- *  1. Optional background music — a plain <audio> element, disabled until a
- *     real file exists at `config.music.src`. A missing or failing file is a
- *     non-event: the story never depends on it.
- *  2. UI sound effects — synthesised on the fly with the Web Audio API, so the
- *     project ships zero audio assets and zero licensing questions.
- *
- * Everything is created lazily behind a real user gesture, because browsers
- * will not let an AudioContext start otherwise.
+ *  1. Optional background music — a plain <audio> element, created only after
+ *     the first real user gesture.
+ *  2. UI sound effects — synthesised on the fly with the Web Audio API.
  */
 class AudioEngine {
   private ctx: AudioContext | null = null;
@@ -72,8 +67,13 @@ class AudioEngine {
       el.addEventListener("canplay", () => {
         this.musicAvailable = true;
         this.emit();
+        // The gate's mix is calculated before the audio element exists. Apply
+        // the latest target as soon as the track is actually playable so music
+        // is heard from the very first opening gesture, not one scene later.
+        const max = experienceConfig.music.volume;
+        const level = max > 0 ? this.targetMusicVolume / max : 0;
+        this.fadeMusicTo(level, 520);
       });
-      // A missing file is expected before the song is added — stay quiet.
       el.addEventListener("error", () => {
         this.musicAvailable = false;
         this.music = null;
@@ -81,7 +81,7 @@ class AudioEngine {
       });
       this.music = el;
       void el.play().catch(() => {
-        /* Blocked autoplay simply means no music; the story continues. */
+        /* If playback is blocked, the story continues with procedural audio. */
       });
     } catch {
       this.music = null;
@@ -105,7 +105,6 @@ class AudioEngine {
 
     const step = (now: number) => {
       const t = durationMs <= 0 ? 1 : Math.min(1, (now - start) / durationMs);
-      // easeOutQuad keeps fades from sounding mechanical.
       el.volume = from + (to - from) * (1 - (1 - t) * (1 - t));
       if (t < 1) this.musicFade = window.requestAnimationFrame(step);
       else this.musicFade = null;
@@ -126,8 +125,6 @@ class AudioEngine {
     this.emit();
     return this.muted;
   }
-
-  // ── Procedural effects ──────────────────────────────────────────────────
 
   private noiseBuffer: AudioBuffer | null = null;
 
@@ -231,7 +228,6 @@ class AudioEngine {
     }
   }
 
-  /** Releases everything. Only used if the whole app tears down. */
   dispose() {
     if (this.musicFade !== null) window.cancelAnimationFrame(this.musicFade);
     this.music?.pause();

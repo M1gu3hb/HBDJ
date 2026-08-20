@@ -7,24 +7,25 @@ export const experienceConfig = {
   recipient: {
     name: "Julia",
     relationshipLabel: "mejor amiga",
+    age: 17,
   },
 
   /** Short copy shown across the story. Keep every line under ~40 characters. */
   copy: {
-    gateTitle: "Tengo algo para ti, Julia.",
+    gateTitle: "Tengo algo para tus 17, Julia.",
     gateAction: "Abrir",
-    introSubtitle: "Feliz cumpleaños, mejor amiga.",
+    introSubtitle: "Otro año. La misma mejor amiga. 💙",
     memoriesHint: "Toca cada luz",
     giftLead: "Pero todavía falta algo…",
     giftHint: "Tócalo",
-    wishLines: ["Pide un deseo.", "Cuando estés lista…"],
+    wishLines: ["Pide un deseo.", "Uno que sí valga la pena."],
     blowPrompt: "Sopla las velas.",
-    celebrationTitle: "Feliz cumpleaños, Julia.",
-    celebrationSubtitle: "A mi mejor amiga.",
-    letterLead: "Una última cosa…",
+    celebrationTitle: "Felices 17, Julia.",
+    celebrationSubtitle: "Y que vengan muchísimos más.",
+    letterLead: "Ahora sí, lo importante…",
     letterAction: "Ábrela",
-    finaleTitle: "Feliz cumpleaños.",
-    finaleSubtitle: "Para mi mejor amiga. 💙",
+    finaleTitle: "Felices 17.",
+    finaleSubtitle: "Siempre cuentas conmigo. 💙",
     replay: "Volver a verlo",
   },
 
@@ -35,14 +36,14 @@ export const experienceConfig = {
   },
 
   /**
-   * Music stays disabled until an audio file actually exists.
-   * Drop a file at `public/audio/theme.mp3` and flip `enabled` to true.
-   * If the file is missing or fails to load, the experience degrades silently.
+   * Gentle Theme — PeriTune, CC BY 3.0, served from Wikimedia Commons.
+   * Playback still begins only after the opening gesture and gracefully falls
+   * back to the procedural sound design if the remote audio cannot load.
    */
   music: {
-    enabled: false,
-    src: "/audio/theme.mp3",
-    volume: 0.28,
+    enabled: true,
+    src: "https://upload.wikimedia.org/wikipedia/commons/5/50/%E3%80%90%E7%84%A1%E6%96%99%E3%83%95%E3%83%AA%E3%83%BCBGM%E3%80%91%E5%84%AA%E3%81%97%E3%81%84%E3%83%94%E3%82%A2%E3%83%8E%E3%83%BB%E3%82%AA%E3%83%AB%E3%82%B4%E3%83%BC%E3%83%AB%E3%83%BB%E3%82%AE%E3%82%BF%E3%83%BC%E3%82%BD%E3%83%AD%E3%80%8CGentle_Theme%E3%80%8D.opus",
+    volume: 0.22,
   },
 
   /** Procedural UI sounds (synthesised in-browser, no assets required). */
@@ -51,16 +52,13 @@ export const experienceConfig = {
     volume: 0.5,
   },
 
-  /**
-   * Neutral, editable feelings — deliberately not concrete events.
-   * Between 3 and 7 entries works best with the constellation layout.
-   */
   memories: [
-    "Por todas las risas.",
-    "Por todas las conversaciones.",
-    "Por estar.",
-    "Por todo el caos compartido.",
-    "Y por todo lo que todavía falta.",
+    "Desde secundaria, aquí seguimos.",
+    "Por las risas que nadie más entiende.",
+    "Por las pláticas que se alargan de más.",
+    "Por aguantar mi caos.",
+    "Por dejarme estar en el tuyo.",
+    "Y por todo lo que todavía nos falta.",
   ],
 
   cake: {
@@ -71,11 +69,12 @@ export const experienceConfig = {
   letter: {
     heading: "Para Julia",
     body: [
-      "[ESCRIBE AQUÍ EL PRIMER PÁRRAFO]",
-      "[ESCRIBE AQUÍ EL SEGUNDO PÁRRAFO]",
-      "[ESCRIBE AQUÍ EL TERCER PÁRRAFO]",
+      "Ya son 17. Y obviamente no podía dejar esto en un simple “feliz cumpleaños” por mensaje. Desde secundaria has estado en una parte enorme de mi vida y, entre todo lo que ha cambiado desde entonces, me gusta mucho que haya algo que siga siendo verdad: sigues siendo mi mejor amiga.",
+      "Gracias por todas las risas, por las conversaciones que empiezan con cualquier tontería y terminan quién sabe dónde, por aguantar mi caos y por dejarme estar en el tuyo. Hay gente que uno conoce y ya; y hay personas que, sin darse cuenta, terminan formando parte de tu historia. Tú eres de esas.",
+      "Espero que tus 17 estén llenos de cosas que de verdad te hagan feliz: momentos que valgan la pena, gente que te quiera bien, metas que te emocionen y muchísimas razones para reírte. Y cuando no todo salga perfecto —porque nunca pasa— quiero que recuerdes algo muy simple: no tienes que cargar todo sola.",
+      "Eres mi mejor amiga. Nunca lo olvides. Nadie te va a reemplazar y siempre vas a contar conmigo. Gracias por seguir aquí, Julia. Feliz cumpleaños. 💙",
     ],
-    signature: "[FIRMA]",
+    signature: "MH97",
   },
 
   /**

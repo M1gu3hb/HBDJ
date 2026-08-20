@@ -11,11 +11,9 @@ import { useQuality } from "@/hooks/useQuality";
 const { recipient, copy } = experienceConfig;
 
 /**
- * The name arrives before anything else does.
- *
- * One protagonist on screen at a time: the signature writes itself alone, and
- * only once it has landed does the single line of text follow. The scene then
- * hands over on its own — there is nothing here to tap.
+ * The age lands first as a quiet editorial marker, then Julia's name is written
+ * over it. Keeping the long birthday phrase out of the script lockup protects
+ * the composition on narrow phones while still making "17" unmistakable.
  */
 export function IntroScene() {
   const nextScene = useExperience((s) => s.nextScene);
@@ -27,16 +25,37 @@ export function IntroScene() {
   const handleSigned = useCallback(() => {
     setSigned(true);
     play("chime");
-    // Let the name breathe, then let the line breathe, then move.
     after(reducedMotion ? 1600 : 4200, nextScene);
   }, [after, nextScene, play, reducedMotion]);
 
   return (
-    <SceneShell className="gap-[var(--stack-md)]">
-      <JuliaSignature text={recipient.name} delay={520} duration={2600} onComplete={handleSigned} />
+    <SceneShell className="gap-[var(--stack-sm)]">
+      <motion.span
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 select-none font-semibold leading-none tracking-[-0.12em] text-[rgb(var(--rgb-glow)/0.045)]"
+        style={{ fontSize: "clamp(11rem, 48vw, 34rem)" }}
+        initial={{ opacity: 0, scale: reducedMotion ? 1 : 0.88 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: reducedMotion ? 0.3 : 2.2, ease: [0.16, 1, 0.3, 1] }}
+      >
+        {recipient.age}
+      </motion.span>
 
       <motion.p
-        className="text-balance text-[length:var(--text-lg)] font-light tracking-[-0.01em] text-[rgb(var(--rgb-ice)/0.82)]"
+        className="eyebrow relative z-10"
+        initial={{ opacity: 0, y: reducedMotion ? 0 : 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, delay: reducedMotion ? 0 : 0.25, ease: [0.16, 1, 0.3, 1] }}
+      >
+        Felices {recipient.age}
+      </motion.p>
+
+      <div className="relative z-10 max-w-[92vw]">
+        <JuliaSignature text={recipient.name} delay={520} duration={2600} onComplete={handleSigned} />
+      </div>
+
+      <motion.p
+        className="relative z-10 max-w-[min(34rem,88vw)] text-balance text-[length:var(--text-lg)] font-light tracking-[-0.01em] text-[rgb(var(--rgb-ice)/0.82)]"
         initial={{ opacity: 0, y: reducedMotion ? 0 : 16, filter: "blur(8px)" }}
         animate={signed ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
         transition={{ duration: 1.4, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
@@ -44,10 +63,9 @@ export function IntroScene() {
         {copy.introSubtitle}
       </motion.p>
 
-      {/* A thin line closes the lockup, the way a signature sits above a rule. */}
       <motion.span
         aria-hidden="true"
-        className="block h-px w-32"
+        className="relative z-10 block h-px w-32"
         style={{
           background:
             "linear-gradient(90deg, transparent, rgb(var(--rgb-glow) / 0.55), transparent)",

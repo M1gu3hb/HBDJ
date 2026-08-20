@@ -146,13 +146,22 @@ Bundled into the shipped site, all permissive licences:
 | @fontsource-variable/manrope (Manrope) | SIL Open Font License 1.1 |
 | @fontsource/cormorant-garamond (Cormorant Garamond) | SIL Open Font License 1.1 |
 
-Fonts are self-hosted through Fontsource; the site makes no third-party network
-requests at runtime.
+Fonts are self-hosted through Fontsource.
 
 ## 4. Assets
 
 Every visual asset in this project is generated: the favicon and the social
-preview are hand-written SVG, the cake is built from three.js primitives, the
-smoke puff is drawn to a canvas at runtime, and all sound effects are
-synthesised with the Web Audio API. No stock images, no photographs of people,
-and no third-party audio are included.
+preview are hand-written SVG, the cake is built from three.js primitives, and
+the smoke puff is drawn to a canvas at runtime. All interface sound effects are
+synthesised with the Web Audio API. No stock images or photographs of people are
+included.
+
+Background music for the personalised birthday version:
+
+- **Gentle Theme** — PeriTune.
+- Source mirror: Wikimedia Commons, file `Gentle Theme` (Ogg Opus).
+- Licence: Creative Commons Attribution 3.0 Unported (CC BY 3.0).
+- Original author attribution: PeriTune.
+- The audio is streamed at runtime from `upload.wikimedia.org`; it is not bundled
+  into the repository. If the remote file is unavailable, the experience falls
+  back silently to the procedural sound design.

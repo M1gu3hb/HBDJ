@@ -18,7 +18,7 @@ export const experienceConfig = {
     memoriesHint: "Toca cada luz",
     giftLead: "Pero todavía falta algo…",
     giftHint: "Tócalo",
-    wishLines: ["Pide un deseo.", "Uno que sí valga la pena."],
+    wishLines: ["Pide un deseo.", "Pero sí pídelo, ¿eh?"],
     blowPrompt: "Sopla las velas.",
     celebrationTitle: "Felices 17, Julia.",
     celebrationSubtitle: "Y que vengan muchísimos más.",
